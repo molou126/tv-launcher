@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">悦盒桌面</string>
+    <string name="tab_apps">应用</string>
+    <string name="tab_media">影视</string>
+    <string name="tab_cast">投屏</string>
+    <string name="tab_settings">设置</string>
+    <string name="weather_loading">天气获取中…</string>
+    <string name="hint_nav">方向键移动 · 确定键打开 · 返回键回应用页</string>
+    <string name="no_video">未发现本地视频。插入 U 盘或拷贝视频后再试。</string>
+</resources>

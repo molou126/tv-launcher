@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <ImageView
+        android:id="@+id/wallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/wallpaper_overlay" />
+
+    <FrameLayout
+        android:id="@+id/pageHome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="72dp"
+            android:layout_marginTop="64dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#E6FFFFFF"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/tvClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="sans-serif-thin"
+                android:textColor="#FFFFFFFF"
+                android:textSize="108sp"
+                android:shadowColor="#B3000000"
+                android:shadowDx="2"
+                android:shadowDy="3"
+                android:shadowRadius="8" />
+
+            <TextView
+                android:id="@+id/tvWeather"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/weather_loading"
+                android:textColor="#D9FFFFFF"
+                android:textSize="22sp"
+                android:shadowColor="#B3000000"
+                android:shadowRadius="6" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/tvStatus"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="top|right"
+            android:layout_marginRight="56dp"
+            android:layout_marginTop="56dp"
+            android:background="@drawable/menu_icon_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_bars" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginLeft="56dp"
+            android:layout_marginRight="56dp"
+            android:layout_marginBottom="44dp"
+            android:background="@drawable/dock_bg">
+
+            <LinearLayout
+                android:id="@+id/dock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="6" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <GridView
+        android:id="@+id/appGrid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/page_bg"
+        android:gravity="center"
+        android:horizontalSpacing="20dp"
+        android:listSelector="@null"
+        android:numColumns="6"
+        android:padding="40dp"
+        android:scrollbars="none"
+        android:verticalSpacing="20dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/pageMedia"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/page_bg"
+        android:orientation="vertical"
+        android:padding="40dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="本地视频"
+            android:textColor="#FFFFFFFF"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:paddingBottom="14dp" />
+
+        <ListView
+            android:id="@+id/videoList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="@null"
+            android:dividerHeight="8dp"
+            android:listSelector="@drawable/item_selector"
+            android:scrollbars="none" />
+
+        <TextView
+            android:id="@+id/tvNoVideo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_video"
+            android:textColor="#B3FFFFFF"
+            android:textSize="18sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pageCast"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/page_bg"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="60dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="投屏接收"
+            android:textColor="#FFFFFFFF"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDlnaStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textColor="#4FC3F7"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/tvCastIp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="#FFFFFFFF"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="手机连接同一 Wi-Fi，用支持 DLNA 的 App 搜索本机"
+            android:textColor="#B3FFFFFF"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/btnWifiDisplay"
+            android:layout_width="440dp"
+            android:layout_height="76dp"
+            android:layout_marginTop="34dp"
+            android:background="@drawable/tab_selector"
+            android:text="投屏方式说明（DLNA 可用）"
+            android:textColor="#FFFFFFFF"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnCastApp"
+            android:layout_width="440dp"
+            android:layout_height="76dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/tab_selector"
+            android:text="打开乐播投屏接收端"
+            android:textColor="#FFFFFFFF"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/pageSettings"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/page_bg"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="40dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="系统信息"
+                android:textColor="#FFFFFFFF"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSysInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="#D9FFFFFF"
+                android:textSize="21sp"
+                android:lineSpacingExtra="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnWifi"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/tab_selector"
+                    android:text="Wi-Fi 设置"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnBluetooth"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/tab_selector"
+                    android:text="蓝牙设置"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnApps"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/tab_selector"
+                    android:text="应用管理"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnDefaultHome"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/tab_selector"
+                    android:text="设为默认桌面"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnBoot"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/tab_selector"
+                    android:text="开机自启：开"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="3"
+                    android:background="@null"
+                    android:enabled="false"
+                    android:text="开启后，开机自动打开悦盒桌面"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
